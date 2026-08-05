@@ -13,9 +13,6 @@ A production-ready **RESTful E-Commerce Backend API** built with **Node.js, Expr
 
 🌐 https://e-commerceapi-8q7r.onrender.com/
 
-## 📖 API Documentation
-
-📄 https://e-commerceapi-8q7r.onrender.com/
 
 ---
 
