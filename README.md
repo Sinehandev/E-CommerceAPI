@@ -57,7 +57,7 @@ npm run dev
 
 Open: http://localhost:5000 (or configured PORT)
 
-## What this project includes (Recruiter-friendly)
+## What this project includes
 
 - Authentication + secure cookies
 - Role-based access control (Admin endpoints)
@@ -155,10 +155,4 @@ To deploy yourself: connect repo to Render, set environment variables and use `n
 
 Contributions welcome — fork, branch, PR. See CONTRIBUTING.md (or open an issue).
 
-## License
 
-MIT — see LICENSE
-
----
-
-For full technical details, expanded API documentation, and complete environment descriptions, see the extended README below (kept in the repository for maintainers). If you'd like, I can create a shorter README.md for the repo root and move the long-form documentation to docs/README_FULL.md. 
