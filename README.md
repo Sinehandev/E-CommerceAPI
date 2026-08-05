@@ -5,154 +5,248 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-green)](https://www.mongodb.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 
-🚀 **Live Demo:** https://e-commerceapi-8q7r.onrender.com/
+# 🛒 E-Commerce REST API
 
-Short, production-ready e-commerce backend built with Node.js, Express and MongoDB. Implements authentication, role-based authorization, product management, orders and reviews with secure practices and deployment-ready configuration.
+A production-ready **RESTful E-Commerce Backend API** built with **Node.js, Express.js, and MongoDB**. This project demonstrates authentication, authorization, secure API development, and scalable backend architecture.
+
+## 🚀 Live Demo
+
+🌐 https://e-commerceapi-8q7r.onrender.com/
+
+## 📖 API Documentation
+
+📄 https://e-commerceapi-8q7r.onrender.com/
 
 ---
 
-Highlights
+# ✨ Features
 
-- ✔ JWT Authentication (HTTP-only cookies)
-- ✔ Role-based Authorization (admin / user)
-- ✔ Product CRUD + image upload
-- ✔ Reviews & Ratings
-- ✔ Order management
-- ✔ MVC-style controllers, models and routes
-- ✔ Deployed on Render
+- 🔐 JWT Authentication
+- 🍪 HTTP-only Cookie Authentication
+- 👥 Role-Based Authorization (Admin/User)
+- 🛍 Product CRUD Operations
+- 📦 Order Management
+- ⭐ Product Reviews & Ratings
+- 🔒 Password Hashing using bcrypt
+- 📤 Image Upload Support
+- ✅ Input Validation
+- ⚠️ Centralized Error Handling
+- 📊 Request Logging using Morgan
+- 🗂 MongoDB with Mongoose ODM
 
-Quick stats
+---
 
-- 30+ API endpoints
-- 4 major modules: Auth, Products, Orders, Reviews
-- Production deployment (Render)
+# 🛠 Tech Stack
 
-## Architecture
+### Backend
 
-Client → REST API → Express → Controllers → Services/Models → MongoDB
+- Node.js
+- Express.js
 
-```
-Client
-  ↓
-REST API (Express)
-  ↓
-Controllers → Middleware → Services
-  ↓
-Mongoose Models
-  ↓
-MongoDB
-```
+### Database
 
-## Installation (1–2 minutes)
+- MongoDB
+- Mongoose
 
-Prerequisites: Node.js v14+, npm, MongoDB (Atlas or local)
+### Authentication
 
-```bash
-git clone https://github.com/Sinehandev/E-CommerceAPI.git
-cd E-CommerceAPI
-npm install
-cp .env.example .env
-npm run dev
-```
+- JWT
+- bcrypt
 
-Open: http://localhost:5000 (or configured PORT)
+### Middleware
 
-## What this project includes
+- cookie-parser
+- express-async-errors
+- morgan
+- cors
+- helmet
+- express-rate-limit
+- express-fileupload
 
-- Authentication + secure cookies
-- Role-based access control (Admin endpoints)
-- Product CRUD with image handling
-- Order lifecycle management
-- Review system with rating aggregation
-- Centralized error handling and input validation
-- Logging (morgan) and async error support
+---
 
-## What I learned
+# 📂 Project Structure
 
-- Designing RESTful APIs and resource modeling
-- JWT-based authentication and secure, HTTP-only cookies
-- Role-based authorization patterns
-- MongoDB schema design with Mongoose
-- Error handling and input validation in Express
-- Deploying a Node.js app on Render
-
-## Quick Usage Examples
-
-Register
-```bash
-curl -X POST http://localhost:5000/api/v1/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"John","email":"john@example.com","password":"Password123!"}'
-```
-
-List Products
-```bash
-curl http://localhost:5000/api/v1/products
-```
-
-Create Product (Admin)
-```bash
-curl -X POST http://localhost:5000/api/v1/products \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-  -d '{"name":"Product","price":99.99,"category":"Electronics"}'
-```
-
-For full API reference, see the API Endpoints section below.
-
-## API Endpoints (short)
-
-- Auth: /api/v1/auth (register, login, logout, me)
-- Products: /api/v1/products (list, get, create*, update*, delete*)
-- Orders: /api/v1/orders (create, list, get)
-- Reviews: /api/v1/reviews (create, list, update, delete)
-
-(* = admin only)
-
-## Environment (essential)
-
-Create a `.env` with the following minimal variables:
-
-```
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/ecommerce
-JWT_SECRET=your_secret_key
-JWT_LIFETIME=7d
-MAX_FILE_SIZE=5242880
-```
-
-(Recruiters don't need the parameter descriptions — these are standard.)
-
-## Project structure
-
-```
-E-CommerceAPI/
-├── config/
-├── controllers/
-├── models/
-├── routes/
-├── middleware/
-├── server.js
+```text
+E-CommerceAPI
+│
+├── controllers
+├── db
+├── middleware
+├── models
+├── routes
+├── utils
+├── public
+├── errors
+│
+├── app.js
+├── package.json
 └── README.md
 ```
 
-## Screenshots / Examples
+---
 
-(Replace these placeholders with real screenshots in `/docs` or `/assets`)
+# 🔑 Core Modules
 
-- Postman collection overview: docs/postman.png
-- Example API response: docs/response.png
-- MongoDB collections snapshot: docs/mongo.png
+### Authentication
 
-## Deployment
+- Register User
+- Login User
+- Logout User
 
-Deployed on Render: https://e-commerceapi-8q7r.onrender.com/
+### Users
 
-To deploy yourself: connect repo to Render, set environment variables and use `npm start` as the start command.
+- Get Current User
+- Update Profile
+- Update Password
+- Admin User Management
 
-## Contributing
+### Products
 
-Contributions welcome — fork, branch, PR. See CONTRIBUTING.md (or open an issue).
+- Create Product
+- Update Product
+- Delete Product
+- Product Listing
+- Product Details
 
+### Orders
 
+- Create Order
+- View Orders
+- Update Order Status
+- Cancel Orders
+
+### Reviews
+
+- Create Review
+- Update Review
+- Delete Review
+- View Reviews
+
+---
+
+# 🔐 Authentication Flow
+
+1. User registers.
+2. Password is encrypted using bcrypt.
+3. User logs in.
+4. JWT token is generated.
+5. Token is stored in an HTTP-only cookie.
+6. Protected routes verify the JWT before granting access.
+
+---
+
+# ⚙ Environment Variables
+
+Create a `.env` file.
+
+```env
+PORT=5000
+
+MONGO_URI=YOUR_MONGODB_URI
+
+JWT_SECRET=YOUR_SECRET
+
+JWT_LIFETIME=7d
+
+NODE_ENV=development
+```
+
+---
+
+# 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/Sinehandev/E-CommerceAPI.git
+```
+
+Go inside the project
+
+```bash
+cd E-CommerceAPI
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run development server
+
+```bash
+npm run dev
+```
+
+Production
+
+```bash
+npm start
+```
+
+---
+
+# 📸 API Documentation
+
+The project includes interactive API documentation generated using **docgen**.
+
+Features include:
+
+- Endpoint descriptions
+- Request examples
+- Response examples
+- Required headers
+- Authentication details
+
+---
+
+# 🌍 Deployment
+
+Hosted on **Render**
+
+Live API
+
+https://e-commerceapi-8q7r.onrender.com/
+
+---
+
+# 📈 What I Learned
+
+During this project I gained practical experience with:
+
+- REST API Design
+- MVC Architecture
+- Authentication & Authorization
+- MongoDB Data Modeling
+- Error Handling
+- Security Best Practices
+- HTTP-only Cookies
+- API Documentation
+- Backend Deployment
+- Git & GitHub Workflow
+
+---
+
+# 📌 Future Improvements
+
+- PostgreSQL Support
+- Docker Containerization
+- Redis Caching
+- AWS Deployment
+- CI/CD using GitHub Actions
+- Unit & Integration Testing
+
+---
+
+# 👨‍💻 Author
+
+**Sinehan A**
+
+GitHub:
+https://github.com/Sinehandev
+
+---
+
+# ⭐ If you found this project useful, consider giving it a star!
