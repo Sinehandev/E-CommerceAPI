@@ -1,6 +1,3 @@
-//dns
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
 //env
 require('dotenv').config({path:'./.env'});
 require('express-async-errors');
